@@ -62,16 +62,15 @@ Destination: assets/models/furniture/employee_desk.glb
 Generation prompt: Model one complete freestanding employee desk for an
 ageing office of the late 1980s to early 2000s, seen and built as the whole
 object with nothing cropped. Make it 1.50 meters wide, 0.75 meters deep, and
-0.76 meters to the work surface. Use a warm cream laminate top with a thin
-darkened edge, a faded chalky green painted steel frame, a full-width
-modesty panel on the public side, and two pedestals whose drawer fronts are
-closed and fused into the same mesh. Leave a knee space between the
-pedestals wide enough for a seated adult, and finish the legs with small
-dark rubber feet. The materials are painted mild steel and laminated board,
-with fasteners only slightly metallic. Age the surfaces lightly: a dulled
-forearm patch on the top, soft scuffs along the front lip, faint paint rub
-at the corners, and a little dust in the recesses. The paint remains sound
-and the desk is fit for daily work. Create realistic PBR texture maps at
+0.76 meters to the work surface. Use a dark brown varnished timber top
+with rounded edges, stout joined wooden legs, a plywood modesty panel on
+the public side, and three closed drawers on the employee's right with
+dulled metal pulls. Leave a knee space wide enough for a seated adult.
+Model the underside, rear, drawer seams, and structural joinery as an
+object visible from any angle. Age the surfaces lightly: make the grain
+and rubbed varnish visible, soften the front edge from daily use, and leave
+minor scuffs, a chipped corner, and faint dust in the recesses. The desk
+remains solid and fit for daily work. Create realistic PBR texture maps at
 1024 or 2048 pixels, with base color, roughness, metallic, normal, and
 occlusion kept separate, and with no lighting baked into the color. Unwrap
 clean non-overlapping UVs with even texel density and padding. Keep the
@@ -218,16 +217,18 @@ Generation prompt: Model one complete single-leaf interior wooden door and
 its frame for an ageing office of the late 1980s to early 2000s. The clear
 walk-through is 1.00 meters wide and 2.10 meters high. Build a painted
 timber leaf about 0.98 meters wide, 2.08 meters high, and 0.04 meters thick,
-with two simple raised panels, a plain round handle on the latch stile, and
-two visible hinges on the opposite stile. Build the jamb, stop, and
+with a raised lower panel and a small upper frosted glass pane held by
+wooden glazing beads. The glass lets light through but obscures the view,
+with neutral color, subtle texture, and no etched print. Include a plain
+round handle on the latch stile and exposed hinges opposite it. Build the jamb, stop, and
 architrave around that opening so the assembled frame is about 1.20 meters
 wide, 2.24 meters high, and 0.14 meters deep, leaving the 1.00 by 2.10 meter
 opening clear. Paint the leaf a warm aged cream and the frame a faded chalky
 green. The wood reads under a worn paint film at the edges, and the handle
 and hinges are dulled metal with low metallic response. Wear is light:
 darkening around the handle, a soft scuff at the bottom rail, and a dull
-sheen on the raised panels. The door is square, fully painted, and in daily
-use. Both faces of the leaf are complete. Name the static frame DoorFrame
+sheen on the lower panel. The door is square, intact, and in daily use.
+Both faces of the leaf are complete. Name the static frame DoorFrame
 and the leaf DoorLeaf. Put the assembly root at the center of the threshold
 on the floor, and put the DoorLeaf pivot at the bottom of the hinge stile on
 the negative-X side while the leaf is closed in the frame. Create realistic
@@ -239,7 +240,8 @@ unit per meter, with the public face toward negative Z. The meshes contain
 no writing and no animation.
 
 Negative prompt: Text, letters, numbers, room numbers, logos, watermarks,
-signs, peepholes, glass panes, louver slots, people, keys, extra doors,
+signs, peepholes, clear or patterned glass, missing glazing, louver slots,
+people, keys, extra doors,
 cropped architrave, missing handle, broken hinges, cracks through the leaf,
 rot, splinters, rust holes, graffiti, burn marks, blood, horror damage,
 cartoon shading, low-poly shards, voxels, Z-up axis, wrong scale, unapplied

@@ -65,7 +65,7 @@ func _placeholders() -> void:
 
 
 func _wayfinding() -> void:
-	_sign("Office of Academic Claims", Vector3(0, 2.29, 6.19), 0, 0.0031)
+	_sign("Office of Academic Claims", Vector3(0, 2.29, 6.19), 0, 0.00235)
 	_sign("Reception  •  Scholarship Intake", Vector3(-3.58, 2.55, 2.24), 0, 0.0038)
 	_sign("Waiting Room", Vector3(-1.039, 2.39, -0.5), 90)
 	_sign("Senior Administrative Office", Vector3(1.039, 2.39, -0.5), -90)
