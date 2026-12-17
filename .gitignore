@@ -1,4 +1,7 @@
 /.godot/
+/.worktrees/
 /.vscode/
 /build/
+/Made_Assets/*
+!/Made_Assets/.gdignore
 *.tmp
