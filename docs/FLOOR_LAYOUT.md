@@ -36,8 +36,25 @@ between west and east rooms.
   the imported window, keep this collider and let the frame cast shadows
   while leaving the glass itself out of the shadow pass.
 - `scenes/levels/office_lighting.tscn` places the afternoon sun and authored
-  ceiling lights. Pending light fitting models mount at 3.30 m; the light
-  emitters themselves sit below at 3.13 m.
+  ceiling lights. `Lighting/FixtureMounts` holds the fitting origins at
+  3.30 m; the light emitters sit beneath them at 3.13 m.
+
+## Installing the next asset drop
+
+Keep the delivery in `Made_Assets/` and import copies at the destinations in
+[Asset Requests](ASSET_REQUESTS.md). The root Inspector of
+`scenes/levels/office_floor.tscn` has these slots:
+
+| Slot | Assignment |
+| --- | --- |
+| Fixed Window Model | A reusable frame-and-glass scene with its origin at the sill midpoint and its indoor face toward −Z. The frame casts shadows; the glass does not. |
+| Fluorescent Fitting Model | A reusable fitting scene with the origin at the top mounting face and the fitting extending down toward −Y. Keep the existing light emitters. |
+| Floor, Upper Wall, Lower Wall, Ceiling Material | Individual Godot materials. Use the supplied albedo, roughness, normal and occlusion maps where applicable. Keep a world-space 2 m repeat for the tileable maps. |
+
+Keep model wrappers under `scenes/props/`. The level owns the simple collision;
+the wrappers only supply visuals. With the model slots empty, the temporary
+panes and existing illumination remain active. `tests/office_architecture_test.gd`
+checks the filled slots using empty in-memory scene probes.
 
 ## Walkable waypoints
 

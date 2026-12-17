@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [node name="CeilingLight" type="SpotLight3D"]
+position = Vector3(0, -0.17, 0)
 rotation = Vector3(-1.5707963, 0, 0)
 light_color = Color(0.94, 0.97, 1, 1)
 light_energy = 0.85

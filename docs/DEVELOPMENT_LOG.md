@@ -69,3 +69,13 @@
   exercised by the same route.
 - Requested a reusable steel window, a fluorescent fitting, and seamless PBR
   finish swatches. Temporary panes and flat finishes remain until delivery.
+
+## Architecture handoff
+
+- Exposed optional window and fluorescent fitting scenes and replaceable
+  surface materials on the office floor. Mounts carry only visual models.
+  Window blockers and downward ceiling emitters keep their own scene nodes.
+- Added a test that exercises the material and model slots with empty scene
+  probes and checks that the window collisions and emitter placement survive
+  the visual swap. The handoff, quest, and full playthrough tests passed
+  headlessly. The requested architecture files have not been delivered.

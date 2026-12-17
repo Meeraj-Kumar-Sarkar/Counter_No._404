@@ -27,39 +27,59 @@ shadow_enabled = true
 directional_shadow_mode = 1
 directional_shadow_max_distance = 19.0
 
-[node name="ReceptionCounter" parent="." instance=ExtResource("1_ceiling_light")]
-position = Vector3(-2.45, 3.13, 5.42)
+[node name="FixtureMounts" type="Node3D" parent="."]
+
+[node name="ReceptionCounter" type="Marker3D" parent="FixtureMounts"]
+position = Vector3(-2.45, 3.3, 5.42)
+
+[node name="Emitter" parent="FixtureMounts/ReceptionCounter" instance=ExtResource("1_ceiling_light")]
 light_energy = 1.04
 
-[node name="ReceptionLanding" parent="." instance=ExtResource("1_ceiling_light")]
-position = Vector3(2.9, 3.13, 4.3)
+[node name="ReceptionLanding" type="Marker3D" parent="FixtureMounts"]
+position = Vector3(2.9, 3.3, 4.3)
+
+[node name="Emitter" parent="FixtureMounts/ReceptionLanding" instance=ExtResource("1_ceiling_light")]
 light_energy = 0.8
 shadow_enabled = false
 
-[node name="WaitingRoom" parent="." instance=ExtResource("1_ceiling_light")]
-position = Vector3(-3.63, 3.13, 0.04)
+[node name="WaitingRoom" type="Marker3D" parent="FixtureMounts"]
+position = Vector3(-3.63, 3.3, 0.04)
+
+[node name="Emitter" parent="FixtureMounts/WaitingRoom" instance=ExtResource("1_ceiling_light")]
 light_energy = 0.68
 
-[node name="SeniorOffice" parent="." instance=ExtResource("1_ceiling_light")]
-position = Vector3(3.67, 3.13, -0.14)
+[node name="SeniorOffice" type="Marker3D" parent="FixtureMounts"]
+position = Vector3(3.67, 3.3, -0.14)
+
+[node name="Emitter" parent="FixtureMounts/SeniorOffice" instance=ExtResource("1_ceiling_light")]
 light_energy = 1.02
 
-[node name="Records" parent="." instance=ExtResource("1_ceiling_light")]
-position = Vector3(-3.7, 3.13, -4.23)
+[node name="Records" type="Marker3D" parent="FixtureMounts"]
+position = Vector3(-3.7, 3.3, -4.23)
+
+[node name="Emitter" parent="FixtureMounts/Records" instance=ExtResource("1_ceiling_light")]
 light_energy = 0.83
 
-[node name="Verification" parent="." instance=ExtResource("1_ceiling_light")]
-position = Vector3(3.7, 3.13, -4.42)
+[node name="Verification" type="Marker3D" parent="FixtureMounts"]
+position = Vector3(3.7, 3.3, -4.42)
+
+[node name="Emitter" parent="FixtureMounts/Verification" instance=ExtResource("1_ceiling_light")]
 light_energy = 1.0
 
-[node name="SouthCorridor" parent="." instance=ExtResource("1_ceiling_light")]
-position = Vector3(0, 3.13, 0.75)
+[node name="SouthCorridor" type="Marker3D" parent="FixtureMounts"]
+position = Vector3(0, 3.3, 0.75)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Emitter" parent="FixtureMounts/SouthCorridor" instance=ExtResource("1_ceiling_light")]
 light_energy = 0.67
 spot_angle = 27.0
 shadow_enabled = false
 
-[node name="NorthCorridor" parent="." instance=ExtResource("1_ceiling_light")]
-position = Vector3(0, 3.13, -4.4)
+[node name="NorthCorridor" type="Marker3D" parent="FixtureMounts"]
+position = Vector3(0, 3.3, -4.4)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Emitter" parent="FixtureMounts/NorthCorridor" instance=ExtResource("1_ceiling_light")]
 light_energy = 0.64
 spot_angle = 27.0
 shadow_enabled = false

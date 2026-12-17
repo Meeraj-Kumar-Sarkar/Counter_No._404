@@ -66,6 +66,7 @@ executable:
 ```powershell
 godot --headless --path . --editor --import --quit
 godot --headless --path . --script res://tests/quest_flow_test.gd
+godot --headless --path . --script res://tests/office_architecture_test.gd
 godot --headless --path . --fixed-fps 60 --script res://tests/office_playthrough_test.gd
 ```
 
