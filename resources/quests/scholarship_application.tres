@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="QuestBook" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_book.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quests/quest_definition.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/inventory/document_data.gd" id="3"]
+[ext_resource type="Resource" path="res://resources/items/form_17b.tres" id="4"]
+[ext_resource type="Resource" path="res://resources/items/verified_form_17b.tres" id="5"]
+[ext_resource type="Resource" path="res://resources/items/eligibility_certificate.tres" id="6"]
+
+[sub_resource type="Resource" id="PermissionToApply"]
+script = ExtResource("2")
+id = &"permission_to_apply"
+title = "Permission to Apply"
+description = "Your scholarship application needs official approval from the Office of Academic Claims. Reception handles the permission to begin."
+objective = "Enter the office and speak to the receptionist."
+completion_event = &"reception_briefed"
+
+[sub_resource type="Resource" id="CorrectForm"]
+script = ExtResource("2")
+id = &"correct_form"
+title = "The Correct Form"
+description = "Reception will only recognize a form issued by the Records Department."
+objective = "Take the corridor past the Waiting Room to Records and collect Form 17-B from the clerk."
+completion_event = &"records_issued_form"
+prerequisites = Array[StringName]([&"permission_to_apply"])
+rewards = Array[ExtResource("3")]([ExtResource("4")])
+
+[sub_resource type="Resource" id="ProofOfCorrectness"]
+script = ExtResource("2")
+id = &"proof_of_correctness"
+title = "Proof of Correctness"
+description = "The form is genuine. Verification is responsible for making that fact official."
+objective = "Cross the corridor to Document Verification and present Form 17-B."
+completion_event = &"verification_stamped_form"
+prerequisites = Array[StringName]([&"correct_form"])
+required_items = Array[StringName]([&"form_17b"])
+submitted_items = Array[StringName]([&"form_17b"])
+rewards = Array[ExtResource("3")]([ExtResource("5")])
+
+[sub_resource type="Resource" id="FinalSignature"]
+script = ExtResource("2")
+id = &"final_signature"
+title = "The Final Signature"
+description = "The Senior Administrative Officer must sign the certificate for your scholarship approval to take effect."
+objective = "Present Verified Form 17-B at the Senior Administrative Office, on the right toward Reception."
+completion_event = &"senior_signed_certificate"
+prerequisites = Array[StringName]([&"proof_of_correctness"])
+required_items = Array[StringName]([&"verified_form_17b"])
+rewards = Array[ExtResource("3")]([ExtResource("6")])
+
+[sub_resource type="Resource" id="Freedom"]
+script = ExtResource("2")
+id = &"freedom_pending_approval"
+title = "Freedom, Pending Approval"
+description = "The scholarship paperwork is approved. You are permitted to take the certificate home."
+objective = "Return through Reception and walk out the entrance with your approved certificate."
+completion_event = &"left_office"
+prerequisites = Array[StringName]([&"final_signature"])
+required_items = Array[StringName]([&"eligibility_certificate"])
+
+[resource]
+script = ExtResource("1")
+definitions = Array[ExtResource("2")]([SubResource("PermissionToApply"), SubResource("CorrectForm"), SubResource("ProofOfCorrectness"), SubResource("FinalSignature"), SubResource("Freedom")])

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ConversationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/conversation_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+npc_id = &"receptionist"
+speaker = "Receptionist"
+department = "Reception"
+action_text = "Speak to the Receptionist"
+quest_id = &"permission_to_apply"
+ready_lines = Array[String](["Scholarship approval? You need a Certificate of Administrative Eligibility. Before applying for approval, you must first obtain permission to submit an application.", "Please obtain Form 17-B from Records, on the left just past the Waiting Room. The waiting is optional at this stage."])
+completed_lines = Array[String](["For Form 17-B, turn left after the Waiting Room. If your certificate has already been signed, you can leave by the same door you came in."])

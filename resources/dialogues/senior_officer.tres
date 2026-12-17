@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ConversationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/conversation_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+npc_id = &"senior_officer"
+speaker = "Senior Administrative Officer"
+department = "Senior Administrative Office"
+action_text = "Speak to the Senior Administrative Officer"
+quest_id = &"final_signature"
+ready_lines = Array[String](["I see the verification is in the correct box. That saves us having to determine what the other boxes are for.", "After careful consideration and consultation with absolutely nobody, your scholarship application has been approved. Take the signed certificate with you through Reception."])
+blocked_lines = Array[String](["My signature requires a verified Form 17-B. Obtain the original from Records and have Document Verification stamp it before returning."])
+completed_lines = Array[String](["Your approval is on the certificate. You may leave through Reception without requesting permission to leave."])

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ConversationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/conversation_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+npc_id = &"records_clerk"
+speaker = "Records Clerk"
+department = "Records Department"
+action_text = "Speak to the Records Clerk"
+quest_id = &"correct_form"
+ready_lines = Array[String](["This is Form 17-B. Please do not confuse it with Form 17-A. That is an entirely different form with exactly the same contents.", "Here is your original. Take it straight across the corridor to Document Verification; leave the little box marked “For Office Use Only” to people who can be held responsible."])
+blocked_lines = Array[String](["No form can leave Records until Reception has directed you here. Ask at the desk by the entrance. They will direct you here."])
+completed_lines = Array[String](["I only issue one original. If it has a stamp now, it is the same original in the eyes of the office."])
