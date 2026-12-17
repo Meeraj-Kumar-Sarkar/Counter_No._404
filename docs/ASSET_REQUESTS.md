@@ -472,7 +472,12 @@ Asset ID: ARCH-WINDOW-001
 
 Asset name: Fixed steel office window
 
-Status: Pending
+Status: Integrated
+
+Set2 supplies a 1.48 × 1.22 m frame with separate steel and alpha-blended
+glass surfaces. All four openings use it at the supplied sill origin and
+scale. The steel casts shadows; Godot's alpha blend keeps the glass out of
+the shadow map. The level still owns the blocking volumes.
 
 Purpose: One reusable exterior window for Reception, Waiting, Records, and
 Verification. The Godot opening and its simple blocking volume already exist.
@@ -519,7 +524,12 @@ Asset ID: ARCH-LIGHT-001
 
 Asset name: Twin-tube fluorescent ceiling fitting
 
-Status: Pending
+Status: Integrated
+
+Set2 supplies a 1.26 × 0.24 m housing with a 0.10 m overall drop including
+the lamps and hardware. The fitting mounts flush at all eight ceiling
+anchors. The supplied emission is on the tubes; the existing emitters light
+the rooms and sit below the fitting.
 
 Purpose: Visual light source for the overhead office and corridor lights.
 Godot's existing light cones provide illumination independently.
@@ -562,7 +572,13 @@ Asset ID: ARCH-FINISH-001
 
 Asset name: Office floor and wall PBR swatches
 
-Status: Pending
+Status: Integrated
+
+The three 2K sets use the supplied base color and OpenGL normal PNGs and
+the supplied packed ORM maps. The pack's red and green channels match the
+individual AO and roughness PNGs; its blue channel is zero. The in-game
+materials repeat every 2 m in world space. The GLB is an editor preview
+and is omitted from the Windows executable.
 
 Purpose: Replace the untextured material slots for the office floor and
 upper and lower walls. The material maps are used on the existing

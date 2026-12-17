@@ -25,21 +25,20 @@ between west and east rooms.
   landing; walking across it only completes the game with an approved certificate.
 - The four employee anchors and the department and exit trigger volumes are
   authored in `scenes/levels/office_floor.tscn`. `scripts/levels/office_greybox.gd`
-  provides the temporary floor, walls, glazing, and text signs. The floor
-  scene places the imported furnishings and four interior doors. The doors
-  are held open and the existing walkable clearances are retained.
+  provides the floor and wall volumes, window colliders, and text signs.
+  The floor scene uses the imported architectural finishes, furnishings,
+  windows, and four interior doors. The doors are held open and the
+  existing walkable clearances are retained.
 - The four window openings are 1.48 × 1.22 m, with sills at 1.10 m. Reception,
   Waiting, and Records are on the west facade; Verification is on the north
   facade. Their markers are ordered along each wall and represent the center
-  of the sill. Temporary panes let the sun cast light into the office while
-  their solid colliders prevent exit or interaction through them. When fitting
-  the imported window, keep this collider and let the frame cast shadows
-  while leaving the glass itself out of the shadow pass.
+  of the sill. Collision in the openings prevents exit or interaction.
+  The opaque frame casts shadows while the translucent glass admits daylight.
 - `scenes/levels/office_lighting.tscn` places the afternoon sun and authored
   ceiling lights. `Lighting/FixtureMounts` holds the fitting origins at
   3.30 m; the light emitters sit beneath them at 3.13 m.
 
-## Installing the next asset drop
+## Installing architectural assets
 
 Keep the delivery in `Made_Assets/` and import copies at the destinations in
 [Asset Requests](ASSET_REQUESTS.md). The root Inspector of
@@ -53,8 +52,10 @@ Keep the delivery in `Made_Assets/` and import copies at the destinations in
 
 Keep model wrappers under `scenes/props/`. The level owns the simple collision;
 the wrappers only supply visuals. With the model slots empty, the temporary
-panes and existing illumination remain active. `tests/office_architecture_test.gd`
-checks the filled slots using empty in-memory scene probes.
+panes and existing illumination remain active. The main office currently uses
+the Set2 window and fitting wrappers and the three `*_pbr.tres` finish
+resources. `tests/office_architecture_test.gd` checks the filled slots using
+empty in-memory scene probes.
 
 ## Walkable waypoints
 

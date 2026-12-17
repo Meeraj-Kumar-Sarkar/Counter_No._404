@@ -15,8 +15,8 @@ scholarship paperwork, and walk out with an approved certificate.
 8. **Validation** — exercise incorrect and repeated interactions and walk the
     complete route. Export a Windows build with matching export templates.
 
-The first [model drop](ASSET_REQUESTS.md) and [audio delivery](AUDIO_REQUESTS.md)
-are integrated. The shell has daylight openings, ceiling lights, and
-[installation slots](FLOOR_LAYOUT.md#installing-the-next-asset-drop).
-The next visual milestone is fitting the pending steel window, fluorescent
-fitting, and PBR material swatches when they arrive.
+The two [model drops](ASSET_REQUESTS.md) and [audio delivery](AUDIO_REQUESTS.md)
+are integrated. The office has steel windows, fluorescent fittings, terrazzo
+flooring and two-tone painted walls using the
+[architecture slots](FLOOR_LAYOUT.md#installing-architectural-assets).
+The verification officer's clothing revision remains open.

@@ -6,6 +6,11 @@
 [ext_resource type="PackedScene" path="res://scenes/props/records_cabinet.tscn" id="4_cabinet"]
 [ext_resource type="PackedScene" path="res://scenes/props/interior_door.tscn" id="5_door"]
 [ext_resource type="PackedScene" path="res://scenes/levels/office_lighting.tscn" id="6_lighting"]
+[ext_resource type="PackedScene" path="res://scenes/props/fixed_steel_window.tscn" id="7_window"]
+[ext_resource type="PackedScene" path="res://scenes/props/fluorescent_ceiling_fitting.tscn" id="8_fitting"]
+[ext_resource type="Material" path="res://resources/materials/terrazzo_floor_pbr.tres" id="9_floor_finish"]
+[ext_resource type="Material" path="res://resources/materials/cream_upper_wall_pbr.tres" id="10_upper_finish"]
+[ext_resource type="Material" path="res://resources/materials/green_lower_wall_pbr.tres" id="11_lower_finish"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_exit"]
 size = Vector3(1.2, 2.0, 0.35)
@@ -21,6 +26,11 @@ size = Vector3(4.85, 2.0, 4.2)
 
 [node name="OfficeFloor" type="Node3D"]
 script = ExtResource("1_greybox")
+floor_material = ExtResource("9_floor_finish")
+upper_wall_material = ExtResource("10_upper_finish")
+lower_wall_material = ExtResource("11_lower_finish")
+fixed_window_model = ExtResource("7_window")
+fluorescent_fitting_model = ExtResource("8_fitting")
 
 [node name="Greybox" type="Node3D" parent="."]
 

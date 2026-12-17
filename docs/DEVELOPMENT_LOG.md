@@ -79,3 +79,17 @@
   probes and checks that the window collisions and emitter placement survive
   the visual swap. The handoff, quest, and full playthrough tests passed
   headlessly. The requested architecture files have not been delivered.
+
+## Set2 architecture integration
+
+- Installed the supplied translucent steel windows in four openings and
+  the fluorescent fittings at eight ceiling mounts. Collision and room
+  lights remain owned by the level.
+- The window import uses plain alpha blending for the glass so it does not
+  write to the shadow map. The original GLB and its materials stay intact.
+- Applied the supplied terrazzo, cream paint and green paint at their
+  intended 2 m repeat. The runtime uses the supplied packed PBR channels;
+  the swatch scene is available for preview and excluded from export.
+- Inspected the windows, tubes and finishes in Vulkan Forward+. The
+  architecture, quest and complete scholarship playthrough tests passed
+  headlessly with Set2 installed.

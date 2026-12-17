@@ -19,6 +19,7 @@ func _run() -> void:
 
 	var finish := StandardMaterial3D.new()
 	var office: Node3D = OFFICE_FLOOR.instantiate()
+	_check_glazing_import(office.get("fixed_window_model"))
 	office.set("fixed_window_model", model)
 	office.set("fluorescent_fitting_model", model)
 	office.set("floor_material", finish)
@@ -37,6 +38,21 @@ func _run() -> void:
 	if _failures == 0:
 		print("PASS: replaceable architecture visuals preserve window collision and emitter placement")
 	quit(int(_failures > 0))
+
+
+func _check_glazing_import(model: PackedScene) -> void:
+	_check(model != null, "The office uses the delivered window model")
+	if model == null:
+		return
+	var window := model.instantiate()
+	var frame := window.find_child("FixedSteelWindow", true, false) as MeshInstance3D
+	_check(frame != null and frame.mesh.get_surface_count() == 2, "Window has separate steel and glass surfaces")
+	if frame != null and frame.mesh.get_surface_count() == 2:
+		var steel := frame.mesh.surface_get_material(0) as BaseMaterial3D
+		var glass := frame.mesh.surface_get_material(1) as BaseMaterial3D
+		_check(steel != null and steel.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED, "Steel can cast shadows")
+		_check(glass != null and glass.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA, "Glass has no shadow depth prepass")
+	window.free()
 
 
 func _check_windows(office: Node3D) -> void:
