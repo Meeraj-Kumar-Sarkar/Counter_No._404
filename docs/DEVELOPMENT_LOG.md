@@ -56,3 +56,16 @@
   playthroughs passed.
 - The verification officer's jacket intersects the trousers at the waist.
   The current mesh remains playable; its asset request is marked for revision.
+
+## Daylight and building finishes
+
+- Added four window openings with solid placeholder panes. The west facade
+  admits afternoon sun; north-facing Verification gets cooler indirect fill.
+- Moved lighting into an editable scene with downward ceiling lights and
+  subtle ambient occlusion. Floor, cream plaster, green wall paint, and
+  ceiling now use separate Godot materials.
+- Extended the playthrough test to verify that every window blocks the shared
+  interaction ray. Navigation, dialogue, paperwork, audio, and completion are
+  exercised by the same route.
+- Requested a reusable steel window, a fluorescent fitting, and seamless PBR
+  finish swatches. Temporary panes and flat finishes remain until delivery.

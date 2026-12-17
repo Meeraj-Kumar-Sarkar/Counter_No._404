@@ -465,3 +465,138 @@ horror wounds, blood, grime, rags, cartoon proportions, anime styling,
 T-pose, A-pose, seated pose, required skeleton, alpha-card hair, overlapping
 UVs, non-manifold mesh, Z-up axis, wrong scale, unapplied transforms, baked
 lighting, nudity, and a young appearance.
+
+## Fixed exterior window
+
+Asset ID: ARCH-WINDOW-001
+
+Asset name: Fixed steel office window
+
+Status: Pending
+
+Purpose: One reusable exterior window for Reception, Waiting, Records, and
+Verification. The Godot opening and its simple blocking volume already exist.
+The frame and glass will replace the temporary pale pane.
+
+Approximate dimensions: Fits a 1.48 m wide × 1.22 m high opening in a
+0.16 m wall. Keep the recessed main frame about 1.46 × 1.20 m, with a face
+width of about 45–50 mm and frame depth of about 70 mm. A trim lip can extend
+onto the wall. The level places the sill at 1.10 m above the floor.
+
+Required moving components: None. Glass and frame must have separate material
+slots so Godot can control the appearance of the glass independently.
+
+Preferred format: GLB / glTF 2.0
+
+Destination: `assets/models/architecture/fixed_steel_window.glb`
+
+Generation prompt: Model one complete fixed two-light mild-steel window
+unit for a working late-1980s to early-2000s administrative office. Fit it
+inside a 1.48 by 1.22 metre wall opening, with a slim central mullion,
+slim glazing beads, an outward-draining sill, and roughly 6 mm panes of
+lightly textured translucent glass. Give the painted steel a desaturated
+institutional green with softened corners, small contact scratches, dust in
+recesses, and occasional dull oxidation along the sill. Keep the glazing
+mostly neutral and show very soft variation in roughness. Build both faces,
+the underside and the edges. Put the origin at the bottom midpoint of the
+opening, with Y up, X across the width, and the indoor face toward −Z.
+Use clean game-ready geometry, undistorted UVs with padding, and embedded
+1K or 2K PBR maps for base color, roughness, metallic, normal and occlusion.
+Use separate glass and painted-metal materials. Deliver the isolated unit
+without wall geometry, text or baked lighting.
+
+Negative prompt: Windows combined with walls, outdoor views or scenery,
+skies baked into the glass, opaque white panes, mirror glass, broken
+glass, heavy rust, plastic-looking frame, residential curtains, fancy
+leadwork, etching, stickers, watermarks, seals, chrome, floating mullions,
+warped channels, doubled panes, crossed surfaces, an incorrectly centered
+pivot, reversed face orientation, distorted or overlapping UVs, stylized
+shading, and baked sunlight or shadows.
+
+## Surface-mounted fluorescent fitting
+
+Asset ID: ARCH-LIGHT-001
+
+Asset name: Twin-tube fluorescent ceiling fitting
+
+Status: Pending
+
+Purpose: Visual light source for the overhead office and corridor lights.
+Godot's existing light cones provide illumination independently.
+
+Approximate dimensions: Two 1.20 m tubes in a housing approximately
+1.26 m long × 0.24 m wide × 0.075 m deep, with the upper mounting surface
+flush with the 3.30 m ceiling.
+
+Required moving components: None. Tube surfaces use a material distinct
+from the housing for controllable emission.
+
+Preferred format: GLB / glTF 2.0
+
+Destination: `assets/models/architecture/fluorescent_ceiling_fitting.glb`
+
+Generation prompt: Model one complete late-twentieth-century ceiling
+fluorescent batten with two full-length parallel straight tubes, a shallow
+folded cream-painted steel housing, practical mounting screw heads, and
+yellowed off-white lamp holders. Use frosted glass for the tubes, muted
+enamel on the housing, and slightly oxidized hardware. Add faint dust at
+the ends, softened screw slots and light handling scuffs; the fitting is
+in daily use and intact. Model the underside, ends, rear mounting surface,
+and tube holders at real size. Place the pivot at the center of the
+top mounting face, Y up and length along X; the housing extends down
+toward −Y. Keep the lamps in their own material and do not bake their
+glow onto the housing. Use clean game-ready geometry and UVs with embedded
+1K or 2K metallic-roughness PBR textures. Deliver one isolated fitting
+with no ceiling, light nodes, or surrounding objects.
+
+Negative prompt: LED strips, modern recessed troffers, colored tubes,
+oversized industrial cages, emergency signage, applied text, brand
+logos, fixtures in a room, emissive housings, baked bloom or light spill,
+missing or floating tube ends, bent tubes, exposed loose wires, dense
+unnecessary topology, nonuniform applied scale, incorrect mounting pivot,
+chrome, deep grime, damaged or flickering lamps, and cartoon materials.
+
+## Terrazzo and wall finish swatches
+
+Asset ID: ARCH-FINISH-001
+
+Asset name: Office floor and wall PBR swatches
+
+Status: Pending
+
+Purpose: Replace the untextured material slots for the office floor and
+upper and lower walls. The material maps are used on the existing
+architectural surfaces; any swatch geometry is for preview only.
+
+Approximate dimensions: Each seamless 2K material repeat spans 2 × 2 m.
+Terrazzo tiles are 0.40 × 0.40 m, with about 3 mm joints and mostly 4–8 mm
+stone chips. Painted wall relief should be below 1 mm.
+
+Required moving components: None.
+
+Preferred format: GLB / glTF 2.0 swatches, with matching seamless PNG
+maps for use in Godot.
+
+Destination: `assets/models/architecture/office_finish_swatches.glb`;
+individual PNG maps under `assets/textures/architecture/office_finishes/`.
+
+Generation prompt: Produce three isolated square, metric-scaled game
+material swatches with one independent tileable PBR set each. The honed
+cement terrazzo floor has a warm dusty beige matrix, irregular muted grey
+and green mineral chips, narrow slightly darkened tile joints, lighter
+traffic wear and low-gloss finish. The upper-wall finish is warm cream
+paint over fine plaster with restrained roller stipple and slight age
+variation. The lower-wall finish is muted dark-green institutional paint
+over similar plaster, with shallow scattered rub marks and softened
+sheen. Keep the finishes cared for and dry. Supply seamless 2048×2048
+base color, roughness, OpenGL tangent-space normal and ambient occlusion
+maps for each. These materials are nonmetallic. Keep lighting and
+occlusion out of the base color. Specify a 2×2 metre repeat and ordinary
+0–1 UVs; the preview faces are one repeat each with no frame or text.
+
+Negative prompt: Visible repeat seams, dominant repeating stains,
+overscale terrazzo chips, thick raised grout, wet epoxy, marble
+veins, mirror polish, metallic flakes, bricks, cracks through the wall,
+exposed rubble, mold, graffiti, logos, wallpaper patterns, baked ambient
+shadows, baked window light, height exaggerated by normal maps, tiled
+paint edges, and stylized or saturated colors.

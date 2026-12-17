@@ -16,5 +16,7 @@ scholarship paperwork, and walk out with an approved certificate.
     complete route. Export a Windows build with matching export templates.
 
 The first [model drop](ASSET_REQUESTS.md) and [audio delivery](AUDIO_REQUESTS.md)
-are integrated. The shell still uses temporary architecture; realistic
-building finishes and a lighting pass are the next visual milestone.
+are integrated. The shell now has daylight openings, ceiling lights and
+material slots. The next visual milestone is replacing the temporary glazing
+and untextured finishes with the requested window, fluorescent fitting,
+and PBR material swatches.
