@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[node name="CeilingLight" type="SpotLight3D"]
+rotation = Vector3(-1.5707963, 0, 0)
+light_color = Color(0.94, 0.97, 1, 1)
+light_energy = 0.85
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_normal_bias = 0.8
+spot_range = 5.0
+spot_attenuation = 1.08
+spot_angle = 61.0
+spot_angle_attenuation = 1.2

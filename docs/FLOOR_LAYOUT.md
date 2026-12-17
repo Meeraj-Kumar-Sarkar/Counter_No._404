@@ -25,9 +25,19 @@ between west and east rooms.
   landing; walking across it only completes the game with an approved certificate.
 - The four employee anchors and the department and exit trigger volumes are
   authored in `scenes/levels/office_floor.tscn`. `scripts/levels/office_greybox.gd`
-  provides the temporary floor, walls, lighting, and text signs. The floor
+  provides the temporary floor, walls, glazing, and text signs. The floor
   scene places the imported furnishings and four interior doors. The doors
   are held open and the existing walkable clearances are retained.
+- The four window openings are 1.48 × 1.22 m, with sills at 1.10 m. Reception,
+  Waiting, and Records are on the west facade; Verification is on the north
+  facade. Their markers are ordered along each wall and represent the center
+  of the sill. Temporary panes let the sun cast light into the office while
+  their solid colliders prevent exit or interaction through them. When fitting
+  the imported window, keep this collider and let the frame cast shadows
+  while leaving the glass itself out of the shadow pass.
+- `scenes/levels/office_lighting.tscn` places the afternoon sun and authored
+  ceiling lights. Pending light fitting models mount at 3.30 m; the light
+  emitters themselves sit below at 3.13 m.
 
 ## Walkable waypoints
 

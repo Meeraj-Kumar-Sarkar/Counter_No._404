@@ -18,6 +18,7 @@ func _run() -> void:
 	_player = _office.player
 	await _ticks(8)
 	_check(_player.is_on_floor(), "Player settles onto the entrance landing")
+	_check_window_colliders()
 	var office_tone: AudioStreamPlayer = _office.get_node("OfficeAmbience")
 	var corridor_tone: AudioStreamPlayer3D = _office.get_node("CorridorAmbience")
 	_check(office_tone.playing and (office_tone.stream as AudioStreamOggVorbis).loop, "Office room tone starts and loops")
@@ -40,8 +41,23 @@ func _run() -> void:
 	quit(int(_failures > 0))
 
 
+func _check_window_colliders() -> void:
+	var openings := _office.office.get_node("WindowOpenings")
+	var world := _player.get_world_3d().direct_space_state
+	var windows := openings.find_children("*", "Marker3D")
+	_check(windows.size() == 4, "All four parts of the office have their planned window")
+	for marker: Marker3D in windows:
+		var center := marker.global_position + Vector3.UP * 0.6
+		var inward := -marker.global_basis.z
+		var query := PhysicsRayQueryParameters3D.create(center + inward, center - inward, 1)
+		var hit := world.intersect_ray(query)
+		var collider := hit.get("collider") as StaticBody3D
+		_check(collider != null and collider.name == marker.name + "Pane", "Solid glazing closes %s" % marker.name)
+
+
 func _playthrough() -> void:
 	# Movement, interaction, and UI use the same actions as normal play.
+	_player.view_camera.look_at(_player.view_camera.global_position + Vector3.FORWARD)
 	await _capture("entrance")
 	await _press(&"pause")
 	_check(not _player.controls_enabled, "Escape pauses first-person controls")
@@ -75,6 +91,7 @@ func _playthrough() -> void:
 	_player.view_camera.look_at(Vector3(-1.13, 1.1, -0.5))
 	await _capture("waiting_door")
 	await _walk_to(Vector2(-3.2, -0.5))
+	_player.view_camera.look_at(Vector3(-6.1, 1.7, -0.1))
 	await _capture("waiting_room")
 	await _walk_to(Vector2(0, -0.5))
 	await _walk_to(Vector2(0, -4.1))

@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/office_ceiling_light.tscn" id="1_ceiling_light"]
+
+[sub_resource type="Environment" id="Environment_office"]
+background_mode = 1
+background_color = Color(0.65, 0.71, 0.71, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.84, 0.81, 1)
+ambient_light_energy = 0.46
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 0.7
+ssao_intensity = 0.7
+
+[node name="Lighting" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_office")
+
+[node name="AfternoonSun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-29, -71, 0)
+light_color = Color(1, 0.92, 0.81, 1)
+light_energy = 1.02
+light_angular_distance = 0.6
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 19.0
+
+[node name="ReceptionCounter" parent="." instance=ExtResource("1_ceiling_light")]
+position = Vector3(-2.45, 3.13, 5.42)
+light_energy = 1.04
+
+[node name="ReceptionLanding" parent="." instance=ExtResource("1_ceiling_light")]
+position = Vector3(2.9, 3.13, 4.3)
+light_energy = 0.8
+shadow_enabled = false
+
+[node name="WaitingRoom" parent="." instance=ExtResource("1_ceiling_light")]
+position = Vector3(-3.63, 3.13, 0.04)
+light_energy = 0.68
+
+[node name="SeniorOffice" parent="." instance=ExtResource("1_ceiling_light")]
+position = Vector3(3.67, 3.13, -0.14)
+light_energy = 1.02
+
+[node name="Records" parent="." instance=ExtResource("1_ceiling_light")]
+position = Vector3(-3.7, 3.13, -4.23)
+light_energy = 0.83
+
+[node name="Verification" parent="." instance=ExtResource("1_ceiling_light")]
+position = Vector3(3.7, 3.13, -4.42)
+light_energy = 1.0
+
+[node name="SouthCorridor" parent="." instance=ExtResource("1_ceiling_light")]
+position = Vector3(0, 3.13, 0.75)
+light_energy = 0.67
+spot_angle = 27.0
+shadow_enabled = false
+
+[node name="NorthCorridor" parent="." instance=ExtResource("1_ceiling_light")]
+position = Vector3(0, 3.13, -4.4)
+light_energy = 0.64
+spot_angle = 27.0
+shadow_enabled = false
+
+[node name="VerificationWindowFill" type="SpotLight3D" parent="."]
+position = Vector3(3.7, 2.16, -6.76)
+rotation_degrees = Vector3(-22, 180, 0)
+light_color = Color(0.81, 0.91, 1, 1)
+light_energy = 0.56
+spot_range = 3.4
+spot_angle = 66.0

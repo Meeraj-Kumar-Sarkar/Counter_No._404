@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/waiting_bench.tscn" id="3_bench"]
 [ext_resource type="PackedScene" path="res://scenes/props/records_cabinet.tscn" id="4_cabinet"]
 [ext_resource type="PackedScene" path="res://scenes/props/interior_door.tscn" id="5_door"]
+[ext_resource type="PackedScene" path="res://scenes/levels/office_lighting.tscn" id="6_lighting"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_exit"]
 size = Vector3(1.2, 2.0, 0.35)
@@ -22,6 +23,30 @@ size = Vector3(4.85, 2.0, 4.2)
 script = ExtResource("1_greybox")
 
 [node name="Greybox" type="Node3D" parent="."]
+
+[node name="Lighting" parent="." instance=ExtResource("6_lighting")]
+
+[node name="WindowOpenings" type="Node3D" parent="."]
+
+[node name="North" type="Node3D" parent="WindowOpenings"]
+
+[node name="VerificationWindow" type="Marker3D" parent="WindowOpenings/North"]
+position = Vector3(3.7, 1.1, -6.9)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="West" type="Node3D" parent="WindowOpenings"]
+
+[node name="RecordsWindow" type="Marker3D" parent="WindowOpenings/West"]
+position = Vector3(-6.1, 1.1, -4.22)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="WaitingWindow" type="Marker3D" parent="WindowOpenings/West"]
+position = Vector3(-6.1, 1.1, -0.1)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="ReceptionWindow" type="Marker3D" parent="WindowOpenings/West"]
+position = Vector3(-6.1, 1.1, 4.3)
+rotation = Vector3(0, -1.5707963, 0)
 
 [node name="Furnishings" type="Node3D" parent="."]
 
