@@ -31,7 +31,12 @@ func state_of(quest_id: StringName) -> State:
 
 
 func can_complete(quest_id: StringName) -> bool:
-	return current != null and current.id == quest_id and inventory.has_all(current.required_items)
+	return (
+		current != null
+		and current.id == quest_id
+		and inventory.has_all(current.required_items)
+		and inventory.has_all(current.submitted_items)
+	)
 
 
 func complete_event(event_id: StringName) -> bool:

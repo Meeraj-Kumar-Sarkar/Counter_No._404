@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/office_session.gd" id="1_session"]
+[ext_resource type="PackedScene" path="res://scenes/levels/office_floor.tscn" id="2_floor"]
+[ext_resource type="PackedScene" path="res://scenes/player/first_person_player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/office_ui.tscn" id="4_ui"]
+
+[node name="Office" type="Node3D"]
+script = ExtResource("1_session")
+
+[node name="OfficeFloor" parent="." instance=ExtResource("2_floor")]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+
+[node name="OfficeUI" parent="." instance=ExtResource("4_ui")]
+
+[node name="ApprovalAudio" type="AudioStreamPlayer3D" parent="."]
+unit_size = 2.0
+max_distance = 9.0
