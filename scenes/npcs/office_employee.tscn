@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/interaction_target.gd" id="1_target"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_employee"]
+radius = 0.29
+height = 1.82
+
+[sub_resource type="StandardMaterial3D" id="Material_employee"]
+albedo_color = Color(0.31, 0.37, 0.33, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_employee"]
+material = SubResource("Material_employee")
+radius = 0.26
+height = 1.51
+
+[sub_resource type="StandardMaterial3D" id="Material_head"]
+albedo_color = Color(0.68, 0.64, 0.54, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+material = SubResource("Material_head")
+radius = 0.14
+height = 0.28
+
+[node name="Employee" type="StaticBody3D"]
+collision_layer = 5
+collision_mask = 2
+script = ExtResource("1_target")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.91, 0)
+shape = SubResource("CapsuleShape_employee")
+
+[node name="VisualAnchor" type="Node3D" parent="."]
+
+[node name="PlaceholderBody" type="MeshInstance3D" parent="VisualAnchor"]
+position = Vector3(0, 0.755, 0)
+mesh = SubResource("CapsuleMesh_employee")
+
+[node name="PlaceholderHead" type="MeshInstance3D" parent="VisualAnchor"]
+position = Vector3(0, 1.65, 0)
+mesh = SubResource("SphereMesh_head")
+
+[node name="Designation" type="Label3D" parent="."]
+position = Vector3(0, 1.97, 0)
+billboard = 1
+pixel_size = 0.0023
+font_size = 39
+outline_size = 6
+modulate = Color(0.97, 0.93, 0.81, 1)
