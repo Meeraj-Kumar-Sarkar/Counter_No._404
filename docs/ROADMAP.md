@@ -15,7 +15,6 @@ scholarship paperwork, and walk out with an approved certificate.
 8. **Validation** — exercise incorrect and repeated interactions and walk the
     complete route. Export a Windows build with matching export templates.
 
-The next art pass starts with the desk and staff models in
-[Asset requests](ASSET_REQUESTS.md). Integrate one station first and verify
-sightlines and collider clearance before replacing the other placeholders.
-Add the [approval stamp recording](AUDIO_REQUESTS.md) when available.
+The first [model drop](ASSET_REQUESTS.md) and [audio delivery](AUDIO_REQUESTS.md)
+are integrated. The shell still uses temporary architecture; realistic
+building finishes and a lighting pass are the next visual milestone.

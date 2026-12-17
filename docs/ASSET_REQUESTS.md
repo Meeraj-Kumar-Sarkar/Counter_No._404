@@ -1,10 +1,10 @@
 # Asset requests
 
-The first playable milestone of Counter No. 404 is a greybox at the
-fictional Office of Academic Claims. These requests are the small visual
-drop that can replace that greybox later. Nothing in this list exists in the
-project yet. The greybox stays playable without these files. This document
-only requests them. It does not supply models, textures, or downloads.
+This is the first visual drop for the fictional Office of Academic Claims.
+The editable delivery and its archives remain in `Made_Assets/` locally; the
+game uses the corresponding GLBs in `assets/models/`. Godot imports the
+embedded 1K and 2K PBR maps as Basis Universal textures. Simple colliders,
+door poses, and NPC targeting live in the game scenes.
 
 The office is ageing, late 1980s to early 2000s, and South Asian in its
 materials and clothing, without naming a country or a real institution. The
@@ -21,7 +21,7 @@ Department signs, notices, form titles, and the approval stamp graphic are
 authored in Godot. Models carry no lettering. Do not include a collision
 mesh. The level keeps simple box collision. The Blender scene, or its
 equivalent, and any uncompressed source textures are delivered separately
-and are not copied into the project. Each project file is one GLB at the
+and are kept outside the runtime asset tree. Each project file is one GLB at the
 destination below, with PBR textures embedded at 1024 or 2048 pixels on a
 side. Maps are base color, roughness, metallic, normal, and ambient
 occlusion. The base color has no baked lighting. One unit is one meter, the
@@ -41,7 +41,7 @@ Asset ID: FURN-DESK-001
 
 Asset name: Employee desk
 
-Status: Pending
+Status: Integrated
 
 Purpose: One reusable visual for all four stations. Reception, the records
 clerk, the verification officer, and the senior administrative officer each
@@ -96,7 +96,7 @@ Asset ID: FURN-BENCH-001
 
 Asset name: Waiting-room bench
 
-Status: Pending
+Status: Integrated
 
 Purpose: Seating for the optional waiting room, in the same faded green and
 cream office as the staff desks.
@@ -144,7 +144,7 @@ Asset ID: FURN-CABINET-001
 
 Asset name: Storage cabinet
 
-Status: Pending
+Status: Integrated
 
 Purpose: One closed cabinet for the records room, tall enough to read as
 staff storage and short enough for the 3.30 m greybox.
@@ -193,7 +193,7 @@ Asset ID: ARCH-DOOR-001
 
 Asset name: Interior wooden door
 
-Status: Pending
+Status: Integrated
 
 Purpose: Visual door and frame for the greybox interior openings. The level
 can instance it at each doorway. Walk collision stays on the greybox
@@ -255,7 +255,7 @@ Asset ID: CHAR-RECEPTIONIST-001
 
 Asset name: Receptionist
 
-Status: Pending
+Status: Integrated
 
 Purpose: Stationary receptionist at the south reception desk, distinct from
 the other three employees at a glance. The mesh stands on the character
@@ -312,7 +312,7 @@ Asset ID: CHAR-RECORDS-CLERK-001
 
 Asset name: Records clerk
 
-Status: Pending
+Status: Integrated
 
 Purpose: Stationary records clerk in the west records room. He reads as a
 different person from the receptionist, the verification officer, and the
@@ -365,7 +365,11 @@ Asset ID: CHAR-VERIFICATION-OFFICER-001
 
 Asset name: Verification officer
 
-Status: Pending
+Status: Needs revision
+
+The delivered model is installed and playable. Its jacket and trousers
+visibly intersect at the front waist. In a revision, keep the same pose,
+scale, and pivot, and remove the green fabric protruding through the trousers.
 
 Purpose: Stationary verification officer in the east verification room. The
 tailored green jacket sets her apart from the receptionist in a sari and
@@ -417,7 +421,7 @@ Asset ID: CHAR-SENIOR-OFFICER-001
 
 Asset name: Senior administrative officer
 
-Status: Pending
+Status: Integrated
 
 Purpose: Stationary senior administrative officer in the east senior office.
 He is the oldest and tallest of the four, in a darker jacket, and he is the

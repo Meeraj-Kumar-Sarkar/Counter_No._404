@@ -18,9 +18,25 @@ func _run() -> void:
 	_player = _office.player
 	await _ticks(8)
 	_check(_player.is_on_floor(), "Player settles onto the entrance landing")
+	var office_tone: AudioStreamPlayer = _office.get_node("OfficeAmbience")
+	var corridor_tone: AudioStreamPlayer3D = _office.get_node("CorridorAmbience")
+	_check(office_tone.playing and (office_tone.stream as AudioStreamOggVorbis).loop, "Office room tone starts and loops")
+	_check(corridor_tone.playing and (corridor_tone.stream as AudioStreamOggVorbis).loop, "Corridor room tone starts and loops")
+	for door in ["WaitingDoor", "SeniorDoor", "RecordsDoor", "VerificationDoor"]:
+		var path := "Furnishings/%s/Model/InteriorDoor/DoorLeaf" % door
+		var leaf := _office.office.get_node_or_null(path) as MeshInstance3D
+		_check(
+			leaf != null and is_equal_approx(leaf.rotation_degrees.y, -130.0) and leaf.has_node("LeafBody/Collision"),
+			"%s has an open leaf with its own collider" % door
+		)
 	await _playthrough()
 	if _failures == 0:
 		print("PASS: office movement, raycast dialogue, modal controls and application completion")
+	unload_current_scene()
+	await process_frame
+	# The mixer uses wall time even when the test advances with --fixed-fps.
+	OS.delay_msec(120)
+	await process_frame
 	quit(int(_failures > 0))
 
 
@@ -56,6 +72,8 @@ func _playthrough() -> void:
 	_check(_player.position.x > 0.3 and _player.position.x < 0.9, "The player slides to a stop at the partition")
 	await _walk_to(Vector2(0, 1.1))
 	await _walk_to(Vector2(0, -0.5))
+	_player.view_camera.look_at(Vector3(-1.13, 1.1, -0.5))
+	await _capture("waiting_door")
 	await _walk_to(Vector2(-3.2, -0.5))
 	await _capture("waiting_room")
 	await _walk_to(Vector2(0, -0.5))
@@ -83,6 +101,8 @@ func _playthrough() -> void:
 	await _walk_to(Vector2(3.7, -0.5))
 	await _talk("SeniorOfficer", 2)
 	_check(not _player.controls_enabled, "Final approval opens the certificate")
+	var stamp: AudioStreamPlayer3D = _office.get_node("ApprovalAudio")
+	_check(stamp.playing and not (stamp.stream as AudioStreamOggVorbis).loop, "Approval triggers the one-shot stamp")
 	await _capture("certificate")
 	await _press(&"pause")
 	_check(_player.controls_enabled, "Closing the certificate restores controls")
@@ -119,6 +139,7 @@ func _talk(station: String, pages: int, dismiss: bool = false) -> void:
 	await _ticks(2)
 	var hit := _player.interactor.get_collider() as InteractionTarget
 	_check(hit != null and hit.get_parent() == employee, "Ray sees %s from the public side of the desk" % station)
+	await _capture(station)
 	await _press(&"interact")
 	_check(not _player.controls_enabled, "Dialogue suspends player controls: " + station)
 	if station == "Receptionist" and not dismiss:

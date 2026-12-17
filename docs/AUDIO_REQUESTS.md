@@ -1,15 +1,9 @@
 # Audio requests
 
-Sound is not required for the first playable milestone. The greybox route,
-conversations, and approval receipt work with these files absent. This list
-asks for a short set of licensed recordings. It does not include audio, and
-it does not ask for speech, music, radio, or any voice or language-model
-integration.
-
-The first recording is a single mechanical stamp. Optional room tones can
-follow. Deliver Ogg Vorbis, original or licensed for this project to ship.
-Keep the license note with the delivery, outside the game audio folder. Do
-not send an unidentified download.
+The first audio delivery contains three original synthesized effects, all
+integrated as Ogg Vorbis. The supplier permits use, modification,
+redistribution, and shipment without attribution. No external recordings
+or samples were used. The source delivery note remains in `Made_Assets/`.
 
 ## Approval stamp
 
@@ -17,10 +11,10 @@ Request ID: AUDIO-STAMP-001
 
 Name: Approval stamp
 
-Status: Pending
+Status: Integrated
 
-Priority: First. This is the only sound requested for the first atmosphere
-pass. Playback stays optional.
+Playback: A positional one-shot at the senior officer's desk when the
+certificate is approved.
 
 Purpose: One-shot for the stamp when the senior administrative officer
 issues the Certificate of Administrative Eligibility.
@@ -44,14 +38,14 @@ for one.
 
 ## Optional ambience
 
-These loops are not part of the first priority. The game does not wait on
-them.
+The office room tone runs as a quiet bed. The corridor loop is a positional
+emitter that fades with distance. Both loop through Godot's import settings.
 
 Request ID: AUDIO-AMBIENCE-OFFICE-001
 
 Name: Office room tone
 
-Status: Pending
+Status: Integrated
 
 Purpose: A quiet bed under the staff rooms, if a later atmosphere pass wants
 one.
@@ -73,7 +67,7 @@ Request ID: AUDIO-AMBIENCE-CORRIDOR-001
 
 Name: Corridor room tone
 
-Status: Pending
+Status: Integrated
 
 Purpose: A second optional bed for the north–south corridor and the waiting
 room.

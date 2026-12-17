@@ -9,7 +9,12 @@ const CONVERSATIONS: Dictionary[String, ConversationData] = {
 	"VerificationOfficer": preload("res://resources/dialogues/verification_officer.tres"),
 	"SeniorOfficer": preload("res://resources/dialogues/senior_officer.tres"),
 }
-const STAMP_SOUND := "res://assets/audio/approval_stamp.ogg"
+const EMPLOYEE_MODELS: Dictionary[StringName, PackedScene] = {
+	&"receptionist": preload("res://assets/models/characters/receptionist.glb"),
+	&"records_clerk": preload("res://assets/models/characters/records_clerk.glb"),
+	&"verification_officer": preload("res://assets/models/characters/verification_officer.glb"),
+	&"senior_officer": preload("res://assets/models/characters/senior_administrative_officer.glb"),
+}
 
 @onready var player: FirstPersonPlayer = $Player
 @onready var office: Node3D = $OfficeFloor
@@ -22,9 +27,11 @@ var departments_visited: Dictionary[StringName, bool] = {}
 
 var _dialogue := DialogueRunner.new()
 var _finished: bool = false
+var _quitting: bool = false
 
 
 func _ready() -> void:
+	get_tree().auto_accept_quit = false
 	var spawn: Marker3D = office.get_node("Markers/Spawn")
 	player.global_transform = spawn.global_transform
 
@@ -38,9 +45,6 @@ func _ready() -> void:
 	var exit_zone: Area3D = office.get_node("ExitZone")
 	exit_zone.body_entered.connect(_exit_entered)
 
-	if ResourceLoader.exists(STAMP_SOUND):
-		_approval_audio.stream = load(STAMP_SOUND) as AudioStream
-
 	quests.changed.connect(_refresh_journal)
 	quests.quest_completed.connect(_quest_completed)
 	quests.inventory.changed.connect(_refresh_documents)
@@ -53,6 +57,7 @@ func _ready() -> void:
 	interface.dialogue_dismissed.connect(_dialogue.dismiss)
 	interface.sensitivity_changed.connect(_set_sensitivity)
 	interface.restart_requested.connect(_restart)
+	interface.quit_requested.connect(_quit)
 
 	_refresh_journal()
 	_refresh_documents()
@@ -63,12 +68,17 @@ func _process(delta: float) -> void:
 		elapsed_seconds += delta
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_quit()
+
+
 func _install_employee(marker: Marker3D, conversation: ConversationData) -> void:
 	var employee: InteractionTarget = EMPLOYEE.instantiate()
 	employee.name = conversation.npc_id
 	employee.action_text = conversation.action_text
-	var designation: Label3D = employee.get_node("Designation")
-	designation.text = conversation.speaker
+	var visual_anchor: Node3D = employee.get_node("VisualAnchor")
+	visual_anchor.add_child(EMPLOYEE_MODELS[conversation.npc_id].instantiate())
 	marker.add_child(employee)
 	employee.interacted.connect(_dialogue.start.bind(conversation, quests))
 
@@ -111,9 +121,8 @@ func _dialogue_closed(completion_event: StringName) -> void:
 func _quest_completed(quest: QuestDefinition) -> void:
 	for item in quest.rewards:
 		if item.status == "Approved":
-			if _approval_audio.stream != null:
-				_approval_audio.global_position = office.get_node("Markers/SeniorOfficer").global_position
-				_approval_audio.play()
+			_approval_audio.global_position = office.get_node("Markers/SeniorOfficer").global_position
+			_approval_audio.play()
 			interface.show_certificate(item.display_name, item.description)
 
 
@@ -138,4 +147,18 @@ func _set_sensitivity(value: float) -> void:
 
 
 func _restart() -> void:
-	get_tree().reload_current_scene()
+	if not _quitting:
+		get_tree().reload_current_scene()
+
+
+func _quit() -> void:
+	if _quitting:
+		return
+	_quitting = true
+	player.set_controls_enabled(false)
+	_approval_audio.stop()
+	$OfficeAmbience.stop()
+	$CorridorAmbience.stop()
+	# Give the mixer time to retire the playback refs before engine shutdown.
+	await get_tree().create_timer(0.12).timeout
+	get_tree().quit()

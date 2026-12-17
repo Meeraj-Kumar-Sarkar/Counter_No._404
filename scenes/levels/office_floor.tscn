@@ -1,6 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/office_greybox.gd" id="1_greybox"]
+[ext_resource type="PackedScene" path="res://scenes/props/employee_desk.tscn" id="2_desk"]
+[ext_resource type="PackedScene" path="res://scenes/props/waiting_bench.tscn" id="3_bench"]
+[ext_resource type="PackedScene" path="res://scenes/props/records_cabinet.tscn" id="4_cabinet"]
+[ext_resource type="PackedScene" path="res://scenes/props/interior_door.tscn" id="5_door"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_exit"]
 size = Vector3(1.2, 2.0, 0.35)
@@ -19,6 +23,35 @@ script = ExtResource("1_greybox")
 
 [node name="Greybox" type="Node3D" parent="."]
 
+[node name="Furnishings" type="Node3D" parent="."]
+
+[node name="WaitingBenchNorth" parent="Furnishings" instance=ExtResource("3_bench")]
+position = Vector3(-4.75, 0, -1.98)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="WaitingBenchSouth" parent="Furnishings" instance=ExtResource("3_bench")]
+position = Vector3(-4.75, 0, 1.63)
+
+[node name="RecordsCabinet" parent="Furnishings" instance=ExtResource("4_cabinet")]
+position = Vector3(-5.64, 0, -5.75)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="WaitingDoor" parent="Furnishings" instance=ExtResource("5_door")]
+position = Vector3(-1.13, 0, -0.5)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="SeniorDoor" parent="Furnishings" instance=ExtResource("5_door")]
+position = Vector3(1.13, 0, -0.5)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="RecordsDoor" parent="Furnishings" instance=ExtResource("5_door")]
+position = Vector3(-1.13, 0, -4.1)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="VerificationDoor" parent="Furnishings" instance=ExtResource("5_door")]
+position = Vector3(1.13, 0, -4.1)
+rotation = Vector3(0, 1.5707963, 0)
+
 [node name="Markers" type="Node3D" parent="."]
 
 [node name="Spawn" type="Marker3D" parent="Markers"]
@@ -27,14 +60,26 @@ position = Vector3(0, 0.06, 7.34)
 [node name="Receptionist" type="Marker3D" parent="Markers"]
 position = Vector3(-2.55, 0, 4.0)
 
+[node name="Desk" parent="Markers/Receptionist" instance=ExtResource("2_desk")]
+position = Vector3(0, 0, 0.72)
+
 [node name="RecordsClerk" type="Marker3D" parent="Markers"]
 position = Vector3(-3.7, 0, -5.72)
+
+[node name="Desk" parent="Markers/RecordsClerk" instance=ExtResource("2_desk")]
+position = Vector3(0, 0, 0.72)
 
 [node name="VerificationOfficer" type="Marker3D" parent="Markers"]
 position = Vector3(3.7, 0, -5.72)
 
+[node name="Desk" parent="Markers/VerificationOfficer" instance=ExtResource("2_desk")]
+position = Vector3(0, 0, 0.72)
+
 [node name="SeniorOfficer" type="Marker3D" parent="Markers"]
 position = Vector3(3.7, 0, -1.98)
+
+[node name="Desk" parent="Markers/SeniorOfficer" instance=ExtResource("2_desk")]
+position = Vector3(0, 0, 0.72)
 
 [node name="Departments" type="Node3D" parent="."]
 

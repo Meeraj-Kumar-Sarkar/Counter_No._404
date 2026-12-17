@@ -12,8 +12,6 @@ const CREAM := Color("#c8c3ac")
 const LOWER_WALL := Color("#4a5a52")
 const FLOOR := Color("#918d80")
 const CEILING := Color("#d7d3c4")
-const DESK := Color("#75604f")
-const STEEL := Color("#767e72")
 
 @onready var _geometry: Node3D = $Greybox
 
@@ -23,7 +21,6 @@ var _materials: Dictionary[Color, StandardMaterial3D] = {}
 func _ready() -> void:
 	_shell()
 	_partitions()
-	_placeholders()
 	_wayfinding()
 	_temporary_lighting()
 
@@ -50,18 +47,6 @@ func _partitions() -> void:
 		_wall("InterdepartmentPartition", Vector3(side * 6.1, 0, -2.5), Vector3(partition_x, 0, -2.5))
 		_doorway("NearOffice", Vector3(partition_x, 0, -2.5), Vector3(partition_x, 0, -0.5), Vector3(partition_x, 0, 2.15))
 		_doorway("FarOffice", Vector3(partition_x, 0, -6.9), Vector3(partition_x, 0, -4.1), Vector3(partition_x, 0, -2.5))
-
-
-func _placeholders() -> void:
-	for node in $Markers.get_children():
-		if node.name == &"Spawn":
-			continue
-		var desk := Vector3(node.position.x, 0.38, node.position.z + 0.72)
-		_box("DeskPlaceholder", desk, Vector3(1.5, 0.76, 0.75), DESK)
-
-	_box("BenchPlaceholder", Vector3(-4.75, 0.28, -1.98), Vector3(1.5, 0.56, 0.5), STEEL)
-	_box("BenchPlaceholder", Vector3(-4.75, 0.28, 1.63), Vector3(1.5, 0.56, 0.5), STEEL)
-	_box("RecordsCabinetPlaceholder", Vector3(-5.64, 0.925, -5.75), Vector3(0.48, 1.85, 0.9), STEEL)
 
 
 func _wayfinding() -> void:

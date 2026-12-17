@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/furniture/employee_desk.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_desk"]
+size = Vector3(1.5, 0.76, 0.75)
+
+[node name="EmployeeDesk" type="StaticBody3D"]
+collision_mask = 2
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.38, 0)
+shape = SubResource("BoxShape3D_desk")

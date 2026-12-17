@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/office_floor.tscn" id="2_floor"]
 [ext_resource type="PackedScene" path="res://scenes/player/first_person_player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/office_ui.tscn" id="4_ui"]
+[ext_resource type="AudioStream" path="res://assets/audio/approval_stamp.ogg" id="5_stamp"]
+[ext_resource type="AudioStream" path="res://assets/audio/office_room_tone.ogg" id="6_office_tone"]
+[ext_resource type="AudioStream" path="res://assets/audio/corridor_room_tone.ogg" id="7_corridor_tone"]
 
 [node name="Office" type="Node3D"]
 script = ExtResource("1_session")
@@ -15,5 +18,20 @@ script = ExtResource("1_session")
 [node name="OfficeUI" parent="." instance=ExtResource("4_ui")]
 
 [node name="ApprovalAudio" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_stamp")
 unit_size = 2.0
 max_distance = 9.0
+
+[node name="OfficeAmbience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_office_tone")
+volume_db = -4.0
+autoplay = true
+
+[node name="CorridorAmbience" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.7, -2.8)
+stream = ExtResource("7_corridor_tone")
+volume_db = -5.0
+autoplay = true
+attenuation_model = 1
+unit_size = 3.0
+max_distance = 8.0

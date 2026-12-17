@@ -25,8 +25,9 @@ between west and east rooms.
   landing; walking across it only completes the game with an approved certificate.
 - The four employee anchors and the department and exit trigger volumes are
   authored in `scenes/levels/office_floor.tscn`. `scripts/levels/office_greybox.gd`
-  provides the temporary floor, walls, furniture blocks, light and text signs.
-  No doorway requires an animated door to progress.
+  provides the temporary floor, walls, lighting, and text signs. The floor
+  scene places the imported furnishings and four interior doors. The doors
+  are held open and the existing walkable clearances are retained.
 
 ## Walkable waypoints
 

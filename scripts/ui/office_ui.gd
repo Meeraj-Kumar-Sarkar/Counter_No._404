@@ -6,6 +6,7 @@ signal dialogue_advanced
 signal dialogue_dismissed
 signal sensitivity_changed(value: float)
 signal restart_requested
+signal quit_requested
 
 enum OfficePanel { NONE, DIALOGUE, DOCUMENTS, JOURNAL, PAUSE, CERTIFICATE, COMPLETE }
 
@@ -118,7 +119,7 @@ func show_completion(elapsed: float, departments: int, documents: int) -> void:
 	_rule(_form)
 	_label(_form, "The institution thanks you for your patience.", 20)
 	var actions := _button_row()
-	_button(actions, "Exit", get_tree().quit)
+	_button(actions, "Exit", quit_requested.emit)
 	_button(actions, "New application", restart_requested.emit).grab_focus()
 
 
@@ -222,7 +223,7 @@ func _open_pause() -> void:
 	_form.add_child(slider)
 	_label(_form, "WASD: walk   •   Shift: walk briskly   •   E: interact\nTab: documents   •   J: journal", 18, GREEN)
 	var actions := _button_row()
-	_button(actions, "Exit", get_tree().quit)
+	_button(actions, "Exit", quit_requested.emit)
 	_button(actions, "Resume [Esc]", _close_sheet).grab_focus()
 
 
@@ -294,8 +295,8 @@ func _build_hud() -> void:
 	prompt_center.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	prompt_center.offset_left = -220
 	prompt_center.offset_right = 220
-	prompt_center.offset_top = 28
-	prompt_center.offset_bottom = 76
+	prompt_center.offset_top = 98
+	prompt_center.offset_bottom = 146
 	_prompt = PanelContainer.new()
 	prompt_center.add_child(_prompt)
 	_prompt.add_theme_stylebox_override("panel", _border(Color("#28382c"), RULE, 8))

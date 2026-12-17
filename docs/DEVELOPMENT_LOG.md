@@ -38,6 +38,21 @@
   The full test passed headlessly and under Windows Vulkan Forward+.
 - Exported the self-contained Windows x86-64 executable using the Godot 4.8
   templates. Source, presets, and tests are versioned; the output is in `build/`.
-- Next: integrate and review the supplied desk and one character at Reception,
-  then repeat the same interaction test at all four counters. Set up the optional
-  approval sound when the licensed recording arrives.
+
+## First asset drop
+
+- Placed the delivered employee desk at all four counters, furnished the waiting
+  room and Records, and fitted four interior door frames and open leaves.
+- Installed four static staff models without changing their dialogue, target
+  colliders, quest flags, or department triggers.
+- Integrated the supplied synthesized audio. The office and corridor room tones
+  loop quietly, and final approval triggers a positional stamp.
+- Originals and texture archives stay in `Made_Assets/`; only the runtime GLBs,
+  Ogg files, and import settings are versioned. All linked worktrees were moved
+  into `.worktrees/` inside the original checkout.
+- Re-ran the scholarship route with the new art and sounds. The test checks
+  door clearances and leaf colliders, dialogue and progression, ambient loop
+  startup, and the one-shot approval sound. Headless and Vulkan Forward+
+  playthroughs passed.
+- The verification officer's jacket intersects the trousers at the waist.
+  The current mesh remains playable; its asset request is marked for revision.
