@@ -5,10 +5,8 @@
 [resource]
 script = ExtResource("1")
 npc_id = &"senior_officer"
-speaker = "Senior Administrative Officer"
-department = "Senior Administrative Office"
-action_text = "Speak to the Senior Administrative Officer"
-quest_id = &"final_signature"
-ready_lines = Array[String](["I see the verification is in the correct box. That saves us having to determine what the other boxes are for.", "After careful consideration and consultation with absolutely nobody, your scholarship application has been approved. Take the signed certificate with you through Reception."])
-blocked_lines = Array[String](["My signature requires a verified Form 17-B. Obtain the original from Records and have Document Verification stamp it before returning."])
-completed_lines = Array[String](["Your approval is on the certificate. You may leave through Reception without requesting permission to leave."])
+speaker = "Main Officer"
+department = "Main Approval Office  /  04"
+action_text = "Speak to the main officer"
+ready_lines = Array[String](["You’re here for scholarship approval? Let me see your Approval Request Letter. Yes, I can open a file for you.", "First, get your High School Certificate from Education (01), opposite the waiting area. Bring me a photocopy. Keep the original."])
+completed_lines = Array[String](["Both photocopies are here. Your Civilian ID matches the Approval Request Letter. I’ve approved your scholarship. Here’s your signed letter."])

@@ -12,11 +12,8 @@
 [ext_resource type="Material" path="res://resources/materials/cream_upper_wall_pbr.tres" id="10_upper_finish"]
 [ext_resource type="Material" path="res://resources/materials/green_lower_wall_pbr.tres" id="11_lower_finish"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_exit"]
-size = Vector3(1.2, 2.0, 0.35)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_reception"]
-size = Vector3(11.95, 2.0, 3.8)
+[sub_resource type="BoxShape3D" id="BoxShape3D_education"]
+size = Vector3(4.8, 2.0, 3.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_middle"]
 size = Vector3(4.85, 2.0, 4.45)
@@ -61,17 +58,33 @@ rotation = Vector3(0, -1.5707963, 0)
 [node name="Furnishings" type="Node3D" parent="."]
 
 [node name="WaitingBenchNorth" parent="Furnishings" instance=ExtResource("3_bench")]
-position = Vector3(-4.75, 0, -1.98)
+position = Vector3(4.68, 0, 2.62)
 rotation = Vector3(0, 3.1415927, 0)
 
 [node name="WaitingBenchSouth" parent="Furnishings" instance=ExtResource("3_bench")]
-position = Vector3(-4.75, 0, 1.63)
+position = Vector3(4.68, 0, 5.62)
+
+[node name="WaitingBenchEast" parent="Furnishings" instance=ExtResource("3_bench")]
+position = Vector3(5.66, 0, 4.12)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="EducationFiles" parent="Furnishings" instance=ExtResource("4_cabinet")]
+position = Vector3(-5.6, 0, 2.92)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="ApprovalFiles" parent="Furnishings" instance=ExtResource("4_cabinet")]
+position = Vector3(5.62, 0, -1.72)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="IdentityFiles" parent="Furnishings" instance=ExtResource("4_cabinet")]
+position = Vector3(5.62, 0, -5.96)
+rotation = Vector3(0, 1.5707963, 0)
 
 [node name="RecordsCabinet" parent="Furnishings" instance=ExtResource("4_cabinet")]
 position = Vector3(-5.64, 0, -5.75)
 rotation = Vector3(0, -1.5707963, 0)
 
-[node name="WaitingDoor" parent="Furnishings" instance=ExtResource("5_door")]
+[node name="XeroxDoor" parent="Furnishings" instance=ExtResource("5_door")]
 position = Vector3(-1.13, 0, -0.5)
 rotation = Vector3(0, -1.5707963, 0)
 
@@ -118,47 +131,38 @@ position = Vector3(0, 0, 0.72)
 
 [node name="Departments" type="Node3D" parent="."]
 
-[node name="Reception" type="Area3D" parent="Departments"]
-position = Vector3(0, 1, 4.13)
+[node name="Education" type="Area3D" parent="Departments"]
+position = Vector3(-3.61, 1, 4.13)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="Collision" type="CollisionShape3D" parent="Departments/Reception"]
-shape = SubResource("BoxShape3D_reception")
+[node name="Collision" type="CollisionShape3D" parent="Departments/Education"]
+shape = SubResource("BoxShape3D_education")
 
-[node name="Records" type="Area3D" parent="Departments"]
+[node name="Housing" type="Area3D" parent="Departments"]
 position = Vector3(-3.57, 1, -4.7)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="Collision" type="CollisionShape3D" parent="Departments/Records"]
+[node name="Collision" type="CollisionShape3D" parent="Departments/Housing"]
 shape = SubResource("BoxShape3D_north")
 
-[node name="Verification" type="Area3D" parent="Departments"]
+[node name="CivilianIdentification" type="Area3D" parent="Departments"]
 position = Vector3(3.57, 1, -4.7)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="Collision" type="CollisionShape3D" parent="Departments/Verification"]
+[node name="Collision" type="CollisionShape3D" parent="Departments/CivilianIdentification"]
 shape = SubResource("BoxShape3D_north")
 
-[node name="Senior" type="Area3D" parent="Departments"]
+[node name="MainApproval" type="Area3D" parent="Departments"]
 position = Vector3(3.57, 1, -0.18)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="Collision" type="CollisionShape3D" parent="Departments/Senior"]
+[node name="Collision" type="CollisionShape3D" parent="Departments/MainApproval"]
 shape = SubResource("BoxShape3D_middle")
-
-[node name="ExitZone" type="Area3D" parent="."]
-position = Vector3(0, 1, 7.88)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-
-[node name="Collision" type="CollisionShape3D" parent="ExitZone"]
-shape = SubResource("BoxShape3D_exit")

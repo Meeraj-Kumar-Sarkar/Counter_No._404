@@ -7,9 +7,11 @@ signal dialogue_dismissed
 signal sensitivity_changed(value: float)
 signal restart_requested
 signal quit_requested
+signal menu_requested
 
-enum OfficePanel { NONE, DIALOGUE, DOCUMENTS, JOURNAL, PAUSE, CERTIFICATE, COMPLETE }
+enum OfficePanel { NONE, DIALOGUE, DOCUMENTS, JOURNAL, PAUSE, FORM, PRINTING, COMPLETE }
 
+const Keyboard := preload("res://scripts/ui/keyboard.gd")
 const PAPER := Color("#e8dec3")
 const INK := Color("#252923")
 const RULE := Color("#a49b80")
@@ -37,6 +39,8 @@ var _folio_title: Label
 var _folio_status: Label
 var _folio_body: Label
 var _display_font: SystemFont
+var _progress: ProgressBar
+var _collect: Button
 
 
 func _ready() -> void:
@@ -80,7 +84,7 @@ func open_dialogue(speaker: String, department: String) -> void:
 func show_dialogue_line(line: String, page: int, total: int) -> void:
 	_dialogue_text.text = line
 	_dialogue_page.text = "%02d / %02d" % [page, total]
-	_dialogue_next.text = "Finish [E]" if page == total else "Continue [E]"
+	_dialogue_next.text = ("Finish" if page == total else "Continue") + " [%s]" % Keyboard.label("interact")
 
 
 func close_dialogue() -> void:
@@ -88,24 +92,133 @@ func close_dialogue() -> void:
 		_close_sheet()
 
 
-func show_certificate(document_name: String, description: String) -> void:
-	_open_sheet(OfficePanel.CERTIFICATE, "Office of Academic Claims  /  Scholarship Register", document_name, 700)
-	var stamp := PanelContainer.new()
-	stamp.size_flags_horizontal = Control.SIZE_SHRINK_END
-	stamp.add_theme_stylebox_override("panel", _border(PAPER, RED, 8, 2))
-	_form.add_child(stamp)
-	var seal := _label(stamp, " APPROVED ", 27, RED, true)
-	seal.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_label(_form, description, 23)
+func show_request(office: String, title: String, details: String, action: String, accept: Callable) -> void:
+	_open_sheet(OfficePanel.FORM, office, title, 760)
+	_label(_form, details, 20)
+	var row := _button_row()
+	_button(row, "Close", _close_sheet)
+	if accept.is_valid():
+		_button(row, action, accept).grab_focus()
+
+
+func show_numbers(letter: DocumentData, submit: Callable) -> void:
+	_open_sheet(OfficePanel.FORM, "Education  /  Student register", "High School Certificate", 780)
+	var reference := _label(_form, letter.description, 17, GREEN)
+	reference.hide()
+	var inspect := _button(_form, "Inspect Approval Request Letter", reference.show)
+	var send := _two_fields("Birth Certificate Number", "High School ID", submit)
+	send.disabled = true
+	inspect.pressed.connect(func():
+		inspect.hide()
+		send.disabled = false
+	)
+	inspect.grab_focus()
+
+
+func show_record(record: DocumentData, letter: DocumentData, request: Callable) -> void:
+	_open_sheet(OfficePanel.FORM, "Housing  /  Register extract", "Compare your residential record", 850)
+	_label(_form, record.display_name, 20, GREEN, true)
+	_label(_form, record.description, 18)
 	_rule(_form)
-	_label(_form, "Authority: Senior Administrative Officer     |     Issued to applicant", 16, GREEN)
-	var actions := _button_row()
-	_button(actions, "File certificate", _close_sheet).grab_focus()
+	_label(_form, letter.display_name, 20, GREEN, true)
+	_label(_form, letter.description, 18)
+	var row := _button_row()
+	_button(row, "Close", _close_sheet)
+	_button(row, "Request Revocation and Correction Form", request)
 
 
-func show_completion(elapsed: float, departments: int, documents: int) -> void:
-	_open_sheet(OfficePanel.COMPLETE, "Office of Academic Claims  /  Final Receipt", "Application successfully approved", 700)
-	_label(_form, "You have officially obtained permission to possess permission.", 23)
+func show_correction(record: DocumentData, letter: DocumentData, submit: Callable) -> void:
+	_open_sheet(OfficePanel.FORM, "Housing  /  Residential register", "Revocation and Correction Form", 800)
+	_label(_form, "Residential Record\n" + record.description, 17, GREEN)
+	_label(_form, "Approval Request Letter\n" + letter.description.get_slice("\n", 0), 17, GREEN)
+	_two_fields("Incorrect name on record", "Corrected full name", submit)
+
+
+func _two_fields(first: String, second: String, submit: Callable) -> Button:
+	var fields: Array[LineEdit] = []
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 18)
+	grid.add_theme_constant_override("v_separation", 10)
+	_form.add_child(grid)
+	for caption in [first, second]:
+		_label(grid, caption, 18).autowrap_mode = TextServer.AUTOWRAP_OFF
+		var field := LineEdit.new()
+		field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		field.max_length = 64
+		field.add_theme_font_size_override("font_size", 19)
+		grid.add_child(field)
+		fields.append(field)
+	var error := _label(_form, "", 17, RED)
+	var row := _button_row()
+	_button(row, "Cancel", _close_sheet)
+	var send := _button(row, "Submit", func():
+		var message: String = submit.call(fields[0].text, fields[1].text)
+		if not message.is_empty():
+			error.text = message
+	)
+	fields[0].grab_focus()
+	return send
+
+
+func show_id_application(items: Array[DocumentData], submit: Callable) -> void:
+	_open_sheet(OfficePanel.FORM, "Civilian Identification  /  New card", "Civilian ID application", 820)
+	_label(_form, QuestManager.PERSONAL % QuestManager.FULL_NAME, 18)
+	var verify := _check_box("I have verified my name, date of birth and address.")
+	_rule(_form)
+	var count := _label(_form, "Application package   /   0 attached", 19, GREEN, true)
+	var selected: Array[StringName] = []
+	for item in items:
+		var option := _check_box("%s   •   %s" % [item.display_name, item.status])
+		option.toggled.connect(func(checked: bool):
+			if checked:
+				selected.append(item.id)
+			else:
+				selected.erase(item.id)
+			count.text = "Application package   /   %d attached" % selected.size()
+		)
+	var error := _label(_form, "", 17, RED)
+	var row := _button_row()
+	_button(row, "Cancel", _close_sheet)
+	_button(row, "Submit package", func():
+		var message: String = submit.call(selected, verify.button_pressed)
+		if not message.is_empty():
+			error.text = message
+	)
+
+
+func _check_box(text: String) -> CheckBox:
+	var option := CheckBox.new()
+	option.text = text
+	option.add_theme_font_size_override("font_size", 18)
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
+		option.add_theme_color_override(state, INK)
+	_form.add_child(option)
+	return option
+
+
+func show_printing(remaining: float, collect: Callable) -> void:
+	_open_sheet(OfficePanel.PRINTING, "Civilian Identification  /  Card printer", "Civilian ID", 660)
+	_progress = ProgressBar.new()
+	_progress.custom_minimum_size.y = 32
+	_form.add_child(_progress)
+	var row := _button_row()
+	_button(row, "Come back later", _close_sheet)
+	_collect = _button(row, "Collect Civilian ID", collect)
+	update_printing(remaining)
+
+
+func update_printing(remaining: float) -> void:
+	if _mode == OfficePanel.PRINTING:
+		_progress.value = 100.0 * (1.0 - remaining / QuestManager.ID_SECONDS)
+		_collect.disabled = remaining > 0
+		_collect.text = "Printing…" if remaining > 0 else "Collect Civilian ID"
+
+
+func show_completion(elapsed: float, departments: int, letter: DocumentData) -> void:
+	_open_sheet(OfficePanel.COMPLETE, "Main Approval Office  /  Final receipt", "SCHOLARSHIP APPROVED", 730)
+	_label(_form, letter.display_name + " returned to your folder", 22, RED, true)
+	_label(_form, letter.description, 18)
 	var seconds := floori(elapsed)
 	var minutes := floori(seconds / 60.0)
 	var totals := GridContainer.new()
@@ -115,12 +228,10 @@ func show_completion(elapsed: float, departments: int, documents: int) -> void:
 	_form.add_child(totals)
 	_receipt_line(totals, "Processing time", "%02d:%02d" % [minutes, seconds % 60])
 	_receipt_line(totals, "Departments visited", str(departments))
-	_receipt_line(totals, "Documents processed", str(documents))
 	_rule(_form)
-	_label(_form, "The institution thanks you for your patience.", 20)
 	var actions := _button_row()
-	_button(actions, "Exit", quit_requested.emit)
-	_button(actions, "New application", restart_requested.emit).grab_focus()
+	_button(actions, "Main menu", menu_requested.emit)
+	_button(actions, "Restart demo", restart_requested.emit).grab_focus()
 
 
 func _input(event: InputEvent) -> void:
@@ -150,16 +261,16 @@ func _input(event: InputEvent) -> void:
 
 
 func _open_documents() -> void:
-	_open_sheet(OfficePanel.DOCUMENTS, "Applicant's folder  /  Originals", "Scholarship documents", 740)
+	_open_sheet(OfficePanel.DOCUMENTS, "Applicant's folder  /  Inventory", "Scholarship documents", 920)
 	if _documents.is_empty():
-		_label(_form, "The folder is empty. Records issues Form 17-B after you speak with Reception.", 23)
+		_label(_form, "The folder is empty.", 23)
 	else:
 		var open_folder := HBoxContainer.new()
 		open_folder.custom_minimum_size.y = 226
 		open_folder.add_theme_constant_override("separation", 22)
 		_form.add_child(open_folder)
 		var tabs := VBoxContainer.new()
-		tabs.custom_minimum_size.x = 210
+		tabs.custom_minimum_size.x = 306
 		open_folder.add_child(tabs)
 		var page := VBoxContainer.new()
 		page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -167,7 +278,7 @@ func _open_documents() -> void:
 		_folio_title = _label(page, "", 26, INK, true)
 		_folio_status = _label(page, "", 16, GREEN)
 		_rule(page)
-		_folio_body = _label(page, "", 21)
+		_folio_body = _label(page, "", 18)
 
 		for document in _documents:
 			var selector := _button(tabs, document["name"], _inspect_document.bind(document))
@@ -176,13 +287,13 @@ func _open_documents() -> void:
 		_inspect_document(_documents[0])
 
 	var actions := _button_row()
-	_button(actions, "Close folder [Tab]", _close_sheet).grab_focus()
+	_button(actions, "Close folder [%s]" % Keyboard.label("documents"), _close_sheet).grab_focus()
 
 
 func _inspect_document(document: Dictionary) -> void:
 	_folio_title.text = document["name"]
 	_folio_status.text = "%s   /   %s" % [document["category"], document["state"]]
-	_folio_status.add_theme_color_override("font_color", RED if document["state"] == "Approved" else GREEN)
+	_folio_status.add_theme_color_override("font_color", RED if document["state"] == "Revoked" else GREEN)
 	_folio_body.text = document["description"]
 
 
@@ -207,7 +318,7 @@ func _open_journal() -> void:
 		_rule(ledger)
 
 	var actions := _button_row()
-	_button(actions, "Close journal [J]", _close_sheet).grab_focus()
+	_button(actions, "Close journal [%s]" % Keyboard.label("journal"), _close_sheet).grab_focus()
 
 
 func _open_pause() -> void:
@@ -221,9 +332,13 @@ func _open_pause() -> void:
 	slider.custom_minimum_size.y = 28
 	slider.value_changed.connect(_update_sensitivity)
 	_form.add_child(slider)
-	_label(_form, "WASD: walk   •   Shift: walk briskly   •   E: interact\nTab: documents   •   J: journal", 18, GREEN)
+	_label(_form, "%s / %s / %s / %s: walk   •   %s: walk briskly\n%s: interact   •   %s: documents   •   %s: journal" % [
+		Keyboard.label("move_forward"), Keyboard.label("move_left"), Keyboard.label("move_backward"),
+		Keyboard.label("move_right"), Keyboard.label("sprint"), Keyboard.label("interact"),
+		Keyboard.label("documents"), Keyboard.label("journal")], 18, GREEN)
 	var actions := _button_row()
 	_button(actions, "Exit", quit_requested.emit)
+	_button(actions, "Main menu", menu_requested.emit)
 	_button(actions, "Resume [Esc]", _close_sheet).grab_focus()
 
 
@@ -304,13 +419,14 @@ func _build_hud() -> void:
 	_prompt_text.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_prompt.hide()
 
-	var controls := _label(_hud, "[Tab] Documents     [J] Journal     [Esc] Pause", 16, PAPER)
+	var controls := _label(_hud, "[%s] Documents     [%s] Journal     [Esc] Pause" % [
+			Keyboard.label("documents"), Keyboard.label("journal")], 16, PAPER)
 	controls.add_theme_color_override("font_shadow_color", Color("#202925"))
 	controls.add_theme_constant_override("shadow_offset_y", 2)
 	controls.autowrap_mode = TextServer.AUTOWRAP_OFF
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	controls.offset_left = -420
+	controls.offset_left = -720
 	controls.offset_right = -22
 	controls.offset_top = -50
 	controls.offset_bottom = -18
