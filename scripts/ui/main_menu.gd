@@ -1,6 +1,7 @@
 extends Control
 
 const Keyboard := preload("res://scripts/ui/keyboard.gd")
+const OFFICE := "res://scenes/levels/office.tscn"
 const INK := Color("#23392f")
 const PAPER := Color("#f2e9d2")
 const RULE := Color("#b6ab8e")
@@ -14,6 +15,10 @@ var _editing := ""
 var _hint: Label
 var _settings_button: Button
 var _title_font := SystemFont.new()
+var _menu: CenterContainer
+var _start_button: Button
+var _loading := false
+var _elapsed := 0.0
 
 
 func _ready() -> void:
@@ -21,11 +26,12 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Keyboard.load_saved()
 	_title_font.font_names = PackedStringArray(["Georgia", "Times New Roman"])
-	var center := CenterContainer.new()
-	add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	set_process(false)
+	_menu = CenterContainer.new()
+	add_child(_menu)
+	_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var sheet := PanelContainer.new()
-	center.add_child(sheet)
+	_menu.add_child(sheet)
 	sheet.custom_minimum_size.x = 584
 	sheet.add_theme_stylebox_override("panel", _style(PAPER, INK, 34, 28))
 	_home = _column(sheet)
@@ -36,7 +42,8 @@ func _ready() -> void:
 	_label(_home, "Counter No. 404", 58, INK, true)
 	_label(_home, "SCHOLARSHIP APPLICATION    /    STUDENT COPY", 15, RED)
 	_rule(_home)
-	_button(_home, "Start Game", _start).grab_focus()
+	_start_button = _button(_home, "Start Game", _start)
+	_start_button.grab_focus()
 	_settings_button = _button(_home, "Keyboard Settings", _open_settings)
 	_button(_home, "Exit", get_tree().quit)
 
@@ -64,6 +71,9 @@ func _ready() -> void:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#18372e"))
 	var center := size * 0.5
+	if _loading:
+		_draw_loading(center)
+		return
 	# Offset file jacket and index tab beneath the active sheet.
 	var half := Vector2(312, 332 if _settings and _settings.visible else 256)
 	draw_rect(Rect2(center - half + Vector2(11, 15), half * 2), Color("#102820"))
@@ -75,8 +85,58 @@ func _draw() -> void:
 			draw_circle(center + Vector2(side * 302, i * 112 - 112), 4, INK)
 
 
+func _draw_loading(center: Vector2) -> void:
+	var font := ThemeDB.fallback_font
+	draw_string(font, Vector2(0, center.y - 62), "OFFICE OF ACADEMIC CLAIMS",
+			HORIZONTAL_ALIGNMENT_CENTER, size.x, 15, GOLD)
+	draw_string(_title_font, Vector2(0, center.y + 8), "Counter No. 404",
+			HORIZONTAL_ALIGNMENT_CENTER, size.x, 56, PAPER)
+	var left := center + Vector2(-168, 50)
+	draw_line(left, left + Vector2(336, 0), Color(PAPER, 0.2), 2)
+	var highlight := left + Vector2(136 * (1.0 - cos(_elapsed * 3.5)), 0)
+	draw_line(highlight, highlight + Vector2(64, 0), GOLD, 2)
+	draw_string(font, Vector2(0, center.y + 90), "Loading office…",
+			HORIZONTAL_ALIGNMENT_CENTER, size.x, 17, PAPER)
+
+
 func _start() -> void:
-	get_tree().change_scene_to_file("res://scenes/levels/office.tscn")
+	if _loading:
+		return
+	_loading = true
+	_elapsed = 0.0
+	_menu.hide()
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	queue_redraw()
+	if ResourceLoader.load_threaded_request(OFFICE, "PackedScene") != OK:
+		_load_failed()
+		return
+	set_process(true)
+
+
+func _process(delta: float) -> void:
+	_elapsed += delta
+	queue_redraw()
+	match ResourceLoader.load_threaded_get_status(OFFICE):
+		ResourceLoader.THREAD_LOAD_LOADED:
+			# Avoid flashing the screen for a single frame on cached starts.
+			if _elapsed < 0.65:
+				return
+			set_process(false)
+			var office := ResourceLoader.load_threaded_get(OFFICE) as PackedScene
+			if not office or get_tree().change_scene_to_packed(office) != OK:
+				_load_failed()
+		ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			_load_failed()
+
+
+func _load_failed() -> void:
+	set_process(false)
+	_loading = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_menu.show()
+	_start_button.text = "Couldn’t load office  ·  Retry"
+	_start_button.grab_focus()
+	queue_redraw()
 
 
 func _open_settings() -> void:

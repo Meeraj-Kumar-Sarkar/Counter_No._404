@@ -9,7 +9,7 @@ const Keyboard := preload("res://scripts/ui/keyboard.gd")
 
 
 func get_prompt() -> String:
-	return "[%s] %s" % [Keyboard.label("interact"), action_text]
+	return "%s   ·   %s" % [Keyboard.label("interact"), action_text]
 
 
 func interact() -> void:

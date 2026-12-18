@@ -9,7 +9,7 @@ Start at Main Approval (04). The main officer opens the file and reveals one
 requirement at a time. Only revealed missions appear in the journal.
 
 1. **High School Certificate:** At Education (01), inspect the letter and enter
-   the Birth Certificate Number and High School ID. Use either Xerox machine
+   the Birth Certificate Number and High School ID. Use any Xerox machine
    and file the photocopy with the main officer.
 2. **Residential Certificate:** Compare Housing's record (02) with the letter.
    Request a Revocation and Correction Form and supply both spellings. The old

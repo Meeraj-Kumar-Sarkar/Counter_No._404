@@ -64,13 +64,13 @@ func objective() -> String:
 		return ""
 	if active(&"school") or active(&"housing"):
 		if inventory.valid(copy_id()):
-			return "Submit your photocopy to the main officer in Main Approval (04)."
+			return "Take your photocopy to Main Approval at Counter 04."
 		if inventory.valid(current.id):
-			return "Use a copier in the Xerox Room, across from Main Approval (04)."
+			return "Make a copy in the Xerox Room, opposite Counter 04."
 		if active(&"housing") and inventory.valid(&"record"):
-			return "Compare the record with your letter. Request and submit a correction at Housing (02)."
+			return "Check the record against your letter. Ask Housing at Counter 02 to correct the error."
 	if active(&"identity") and id_remaining >= 0:
-		return "Collect your Civilian ID at Civilian Identification (03)." if id_remaining == 0 else "Your card is printing at counter 03."
+		return "Collect your Civilian ID at Counter 03." if id_remaining == 0 else "Your card is printing at Counter 03."
 	return current.objective
 
 
@@ -83,7 +83,7 @@ func submit_school(birth: String, school_id: String) -> String:
 	if not active(&"school") or inventory.valid(&"school"):
 		return "There is no open school request."
 	if birth.strip_edges().to_upper() != BIRTH_NUMBER or school_id.strip_edges().to_upper() != SCHOOL_ID:
-		return "Education officer: Those numbers don’t match the register. Check your letter and try again."
+		return "The numbers don’t match the register. Check both against your letter."
 	inventory.exchange([], [_document(&"school", "High School Certificate",
 			FULL_NAME + "\nHigh School ID: " + SCHOOL_ID + "\nSecondary studies completed. • Devapur High School")])
 	changed.emit()
@@ -105,7 +105,7 @@ func correct_record(old: String, corrected: String) -> String:
 	if not active(&"housing") or not correction_requested or not inventory.valid(&"record"):
 		return "Request a correction from Housing first."
 	if old.strip_edges() != RECORDED_NAME or corrected.strip_edges() != FULL_NAME:
-		return "Housing officer: Enter the exact name on the record first, then the name on your letter."
+		return "Enter the name exactly as it appears on the record, then the name on your letter."
 	inventory.get_item(&"record").status = "Revoked"
 	inventory.exchange([], [_document(&"housing", "Residential Certificate", PERSONAL % FULL_NAME, "Corrected")])
 	changed.emit()
@@ -143,11 +143,11 @@ func apply_for_id(selected: Array[StringName], verified: bool) -> String:
 		return "There is no open ID application."
 	for id in selected:
 		if not inventory.valid(id):
-			return "ID officer: Missing or revoked documents cannot be accepted."
+			return "Remove any missing or revoked documents."
 	if selected.size() != 2 or not selected.has(&"school") or not selected.has(&"housing"):
-		return "ID officer: Attach only the two original certificates, one from each department."
+		return "Attach only the two original certificates."
 	if inventory.get_item(&"housing").status != "Corrected" or inventory.get_item(&"school").category != "Original" or inventory.get_item(&"housing").category != "Original":
-		return "ID officer: Use the original school certificate and corrected residential certificate."
+		return "Attach your original school certificate and corrected residential certificate."
 	if not verified:
 		return "Please verify your personal information before submitting."
 	id_remaining = ID_SECONDS

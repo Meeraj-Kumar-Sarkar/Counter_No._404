@@ -6,37 +6,37 @@
 [sub_resource type="Resource" id="intake"]
 script = ExtResource("2")
 id = &"intake"
-title = "Open your application"
+title = "Scholarship application"
 description = "Open Documents to inspect your Approval Request Letter."
-objective = "Walk past the waiting area and turn right into Main Approval (04). Speak to the main officer."
+objective = "Meet the main officer at Counter 04, on the right past the waiting area."
 
 [sub_resource type="Resource" id="school"]
 script = ExtResource("2")
 id = &"school"
 title = "High School Certificate"
 description = "Keep the original. The main officer needs a photocopy for your file."
-objective = "Visit the education officer at Education (01), opposite the waiting area."
+objective = "Visit Education at Counter 01, opposite the waiting area."
 
 [sub_resource type="Resource" id="housing"]
 script = ExtResource("2")
 id = &"housing"
 title = "Residential Certificate"
 description = "Main Approval has filed your school photocopy."
-objective = "Ask Housing (02), past the Xerox Room, for a Residential Certificate."
+objective = "Visit Housing at Counter 02, just past the Xerox Room."
 
 [sub_resource type="Resource" id="identity"]
 script = ExtResource("2")
 id = &"identity"
 title = "Civilian ID"
 description = "Both photocopies are on file. Your original certificates are in your folder."
-objective = "Visit Civilian Identification (03), across from Housing, to apply for your ID."
+objective = "Apply at Counter 03, across from Housing."
 
 [sub_resource type="Resource" id="final"]
 script = ExtResource("2")
 id = &"final"
 title = "Final approval"
 description = "The main officer has both certificate photocopies."
-objective = "Take your Civilian ID and Approval Request Letter to Main Approval (04)."
+objective = "Take your ID and request letter to Counter 04."
 
 [resource]
 script = ExtResource("1")

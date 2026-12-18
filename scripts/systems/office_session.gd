@@ -124,7 +124,7 @@ func _visit(person: ConversationData) -> void:
 		else:
 			_dialogue.start(person, person.ready_lines, &"application")
 	else:
-		_dialogue.start(person, ["I don’t have a pending request for you. " + quests.objective()])
+		_dialogue.start(person, ["You’ll need another counter for that. " + quests.objective()])
 
 
 func _main_office(person: ConversationData) -> void:
@@ -203,9 +203,9 @@ func _copy() -> void:
 
 func _submit_copy() -> void:
 	if quests.file_copy():
-		var message := "I’ve filed your school photocopy. Next, bring me a photocopy of your Residential Certificate from Housing (02)."
+		var message := "I’ve filed your copy. Next, bring me a photocopy of your Residential Certificate from Housing."
 		if quests.active(&"identity"):
-			message = "I’ve filed the corrected residential photocopy. Your final requirement is a Civilian ID. Take your original certificates to Civilian Identification (03)."
+			message = "Both copies are on file. All I need now is your Civilian ID. Take your originals to Counter 03."
 		_dialogue.start(CONVERSATIONS["SeniorOfficer"], [message])
 
 

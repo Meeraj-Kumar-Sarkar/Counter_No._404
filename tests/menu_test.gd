@@ -25,12 +25,14 @@ func _run() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	var restored: bool = InputMap.action_get_events("interact")[0].physical_keycode == KEY_F
 	menu._back()
-	menu._start()
+	menu._start_button.pressed.emit()
+	var loading_visible: bool = menu._loading and not menu._home.is_visible_in_tree()
+	await _capture("loading")
 	await scene_changed
 	var ok := not conflict.is_empty() and changed.is_empty() and defaults_ok and restored and saved == OK
-	if ok and current_scene is OfficeSession:
-		print("PASS: menu, duplicate key rejection, reset, persistence and start game")
-		quit()
+	if ok and loading_visible and current_scene is OfficeSession:
+		print("PASS: menu, duplicate key rejection, reset, persistence and loading into the office")
+		current_scene.interface.quit_requested.emit()
 	else:
 		push_error("Keyboard or startup regression")
 		quit(1)
